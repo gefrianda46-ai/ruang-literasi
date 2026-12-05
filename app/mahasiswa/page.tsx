@@ -19,9 +19,12 @@ export default async function MahasiswaHome() {
       <section className="flex flex-col items-center gap-6 rounded-3xl border border-border bg-card p-6 text-center sm:flex-row sm:p-8 sm:text-left">
         <UserAvatar name={user.name} image={user.image} className="size-28 text-3xl ring-4 ring-accent/40" />
         <div className="flex flex-1 flex-col gap-1">
-          <p className="text-sm font-medium text-muted-foreground">Selamat datang,</p>
+          <p className="text-sm font-medium text-primary">Selamat datang di Ruang Literasi,</p>
           <h1 className="text-3xl font-semibold text-balance sm:text-4xl">{user.name}</h1>
-          <p className="text-muted-foreground">@{user.username} · Mahasiswa</p>
+          <p className="text-sm text-muted-foreground">@{user.username} · Mahasiswa</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Jelajahi setiap bacaan secara mendalam, asah daya pikir kritis melalui lima ragam analisis, dan raih capaian terbaik.
+          </p>
           <p className="mt-2 text-sm">
             Tugas selesai <span className="font-semibold">{done.value}</span> dari{' '}
             <span className="font-semibold">{totalReadings.value}</span> bacaan.

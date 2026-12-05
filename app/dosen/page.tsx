@@ -27,9 +27,12 @@ export default async function DosenHome() {
       <section className="flex flex-col items-center gap-6 rounded-3xl border border-border bg-card p-6 text-center sm:flex-row sm:p-8 sm:text-left">
         <UserAvatar name={user.name} image={user.image} className="size-24 text-3xl ring-4 ring-accent/40" />
         <div className="flex flex-1 flex-col gap-1">
-          <p className="text-sm font-medium text-muted-foreground">Beranda dosen</p>
+          <p className="text-sm font-medium text-primary">Selamat datang di Ruang Literasi,</p>
           <h1 className="text-3xl font-semibold text-balance sm:text-4xl">{user.name}</h1>
-          <p className="text-muted-foreground">@{user.username}</p>
+          <p className="text-sm text-muted-foreground">@{user.username} · Dosen</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Kelola bahan bacaan interaktif, rancang pertanyaan berpikir kritis, dan pantau perkembangan analisis mahasiswa dalam satu ruang terpadu.
+          </p>
         </div>
         <SettingsButton user={user} />
       </section>
