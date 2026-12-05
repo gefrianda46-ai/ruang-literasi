@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { count, desc, eq } from 'drizzle-orm'
-import { ArrowRight, FilePlus2, FileText, UsersRound } from 'lucide-react'
+import { ArrowRight, BookOpenText, Eye, FilePlus2, FileText, Sparkles, UsersRound } from 'lucide-react'
 import { DeleteReadingButton } from '@/components/dosen/delete-reading-button'
 import { SettingsButton } from '@/components/settings-button'
+import { Button } from '@/components/ui/button'
 import { UserAvatar } from '@/components/user-avatar'
 import { db } from '@/lib/db'
 import { reading, submission } from '@/lib/db/schema'
@@ -24,17 +25,48 @@ export default async function DosenHome() {
 
   return (
     <div className="flex flex-col gap-8">
-      <section className="flex flex-col items-center gap-6 rounded-3xl border border-border bg-card p-6 text-center sm:flex-row sm:p-8 sm:text-left">
-        <UserAvatar name={user.name} image={user.image} className="size-24 text-3xl ring-4 ring-accent/40" />
-        <div className="flex flex-1 flex-col gap-1">
-          <p className="text-sm font-medium text-primary">Selamat datang di Ruang Literasi,</p>
-          <h1 className="text-3xl font-semibold text-balance sm:text-4xl">{user.name}</h1>
-          <p className="text-sm text-muted-foreground">@{user.username} · Dosen</p>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Kelola bahan bacaan interaktif, rancang pertanyaan berpikir kritis, dan pantau perkembangan analisis mahasiswa dalam satu ruang terpadu.
-          </p>
+      <section className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card via-card to-secondary/70 p-6 shadow-sm sm:p-9">
+        <BookOpenText
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 -bottom-8 size-56 -rotate-12 text-primary/[0.04]"
+        />
+
+        <div className="relative flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
+          <div className="relative shrink-0">
+            <UserAvatar
+              name={user.name}
+              image={user.image}
+              className="size-24 text-3xl shadow-md ring-4 ring-background sm:size-28"
+            />
+            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-0.5 text-[11px] font-semibold tracking-wide text-primary-foreground shadow-xs">
+              DOSEN
+            </span>
+          </div>
+
+          <div className="flex flex-1 flex-col items-center gap-2 sm:items-start">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent-foreground">
+                <Sparkles className="size-3.5 text-accent" />
+                Selamat datang di Ruang Literasi
+              </span>
+              <span className="text-xs font-medium text-muted-foreground">@{user.username}</span>
+            </div>
+
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              {user.name}
+            </h1>
+
+            <div className="mt-1 w-full max-w-2xl rounded-2xl border-l-4 border-accent bg-background/80 px-4 py-3 text-left shadow-2xs">
+              <p className="text-sm leading-relaxed text-foreground/85">
+              Kelola bahan bacaan interaktif, rancang pertanyaan berpikir kritis, dan pantau perkembangan analisis mahasiswa dalam satu ruang terpadu.
+              </p>
+            </div>
+          </div>
+
+          <div className="shrink-0 sm:self-start">
+            <SettingsButton user={user} />
+          </div>
         </div>
-        <SettingsButton user={user} />
       </section>
 
       <section className="grid gap-5 md:grid-cols-2" aria-label="Menu utama">
@@ -93,7 +125,18 @@ export default async function DosenHome() {
                     {r.createdAt.toLocaleDateString('id-ID', { dateStyle: 'medium' })} · {r.submissions} tugas masuk
                   </p>
                 </div>
-                <DeleteReadingButton id={r.id} title={r.title} />
+                <div className="flex shrink-0 items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Lihat bacaan ${r.title}`}
+                    nativeButton={false}
+                    render={<Link href={`/dosen/bacaan/${r.id}`} />}
+                  >
+                    <Eye />
+                  </Button>
+                  <DeleteReadingButton id={r.id} title={r.title} />
+                </div>
               </li>
             ))}
           </ul>
