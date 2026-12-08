@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { asc, desc, eq } from 'drizzle-orm'
 import { ArrowLeft } from 'lucide-react'
+import { ResetSubmissionsButton } from '@/components/dosen/reset-submissions-button'
 import { SubmissionDetail, type AnswerDetail } from '@/components/dosen/submission-detail'
 import { ScoreBadge } from '@/components/score-badge'
 import { UserAvatar } from '@/components/user-avatar'
@@ -94,9 +95,17 @@ export default async function DosenNilaiPage({
       <Button variant="ghost" className="w-fit" nativeButton={false} render={<Link href="/dosen" />}>
         <ArrowLeft /> Beranda dosen
       </Button>
-      <div>
-        <h1 className="text-3xl font-semibold sm:text-4xl">Nilai Mahasiswa</h1>
-        <p className="mt-2 text-muted-foreground">Pilih bacaan untuk melihat nilai tiap mahasiswa.</p>
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold sm:text-4xl">Nilai Mahasiswa</h1>
+          <p className="mt-2 text-muted-foreground">Pilih bacaan untuk melihat nilai tiap mahasiswa.</p>
+        </div>
+        <ResetSubmissionsButton
+          readings={readings}
+          defaultReadingId={selected?.id}
+          disabled={readings.length === 0}
+        />
       </div>
 
       {readings.length === 0 ? (

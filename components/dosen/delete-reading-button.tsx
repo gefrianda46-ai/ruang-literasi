@@ -4,6 +4,7 @@ import { useTransition } from 'react'
 import { Loader2, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { deleteReading } from '@/app/actions/readings'
+import { useGlobalLoading } from '@/components/navigation-loader'
 import { Button } from '@/components/ui/button'
 import {
   AlertDialog,
@@ -19,6 +20,7 @@ import {
 
 export function DeleteReadingButton({ id, title }: { id: number; title: string }) {
   const [pending, startTransition] = useTransition()
+  useGlobalLoading(pending, 'Menghapus bacaan...')
 
   return (
     <AlertDialog>

@@ -1,6 +1,15 @@
 import Link from 'next/link'
 import { count, desc, eq } from 'drizzle-orm'
-import { ArrowRight, BookOpenText, Eye, FilePlus2, FileText, Sparkles, UsersRound } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpenText,
+  Eye,
+  FilePlus2,
+  FileText,
+  Sparkles,
+  UserCog,
+  UsersRound,
+} from 'lucide-react'
 import { DeleteReadingButton } from '@/components/dosen/delete-reading-button'
 import { SettingsButton } from '@/components/settings-button'
 import { Button } from '@/components/ui/button'
@@ -69,36 +78,52 @@ export default async function DosenHome() {
         </div>
       </section>
 
-      <section className="grid gap-5 md:grid-cols-2" aria-label="Menu utama">
+      <section className="grid gap-5 md:grid-cols-3" aria-label="Menu utama">
         <Link
           href="/dosen/tambah"
-          className="group flex flex-col gap-4 rounded-3xl bg-primary p-8 text-primary-foreground transition-transform hover:-translate-y-1"
+          className="group flex flex-col gap-4 rounded-3xl bg-primary p-7 text-primary-foreground transition-transform hover:-translate-y-1"
         >
           <span className="flex size-14 items-center justify-center rounded-2xl bg-primary-foreground/15">
             <FilePlus2 className="size-7" />
           </span>
-          <h2 className="text-3xl font-semibold">Tambah Teks dan Tugas</h2>
-          <p className="max-w-sm leading-relaxed text-primary-foreground/80">
+          <h2 className="text-2xl font-semibold">Tambah Teks dan Tugas</h2>
+          <p className="leading-relaxed text-primary-foreground/80">
             Unggah PDF bacaan dan susun pertanyaan dengan kata kunci penilaian.
           </p>
-          <span className="mt-2 inline-flex items-center gap-2 font-semibold">
+          <span className="mt-auto inline-flex items-center gap-2 pt-2 font-semibold">
             Buat baru <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </Link>
 
         <Link
           href="/dosen/nilai"
-          className="group flex flex-col gap-4 rounded-3xl bg-accent p-8 text-accent-foreground transition-transform hover:-translate-y-1"
+          className="group flex flex-col gap-4 rounded-3xl bg-accent p-7 text-accent-foreground transition-transform hover:-translate-y-1"
         >
           <span className="flex size-14 items-center justify-center rounded-2xl bg-accent-foreground/10">
             <UsersRound className="size-7" />
           </span>
-          <h2 className="text-3xl font-semibold">Nilai Mahasiswa</h2>
-          <p className="max-w-sm leading-relaxed text-accent-foreground/80">
+          <h2 className="text-2xl font-semibold">Nilai Mahasiswa</h2>
+          <p className="leading-relaxed text-accent-foreground/80">
             Pantau siapa yang sudah mengerjakan, skor, dan jawaban tiap mahasiswa.
           </p>
-          <span className="mt-2 inline-flex items-center gap-2 font-semibold">
+          <span className="mt-auto inline-flex items-center gap-2 pt-2 font-semibold">
             Lihat nilai <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <Link
+          href="/dosen/mahasiswa"
+          className="group flex flex-col gap-4 rounded-3xl border border-border bg-card p-7 text-card-foreground shadow-xs transition-transform hover:-translate-y-1"
+        >
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <UserCog className="size-7" />
+          </span>
+          <h2 className="text-2xl font-semibold">Kelola Mahasiswa</h2>
+          <p className="leading-relaxed text-muted-foreground">
+            Lihat daftar peserta, tambah akun baru, atau reset kata sandi mahasiswa.
+          </p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-2 font-semibold text-primary">
+            Kelola akun <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </Link>
       </section>

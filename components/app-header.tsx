@@ -11,6 +11,7 @@ const NAV = {
   dosen: [
     { href: '/dosen/tambah', label: 'Tambah Teks' },
     { href: '/dosen/nilai', label: 'Nilai Mahasiswa' },
+    { href: '/dosen/mahasiswa', label: 'Kelola Mahasiswa' },
   ],
 } as const
 
